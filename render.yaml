@@ -1,0 +1,8 @@
+# One-click setup for render.com (New > Blueprint, pick this repository).
+services:
+  - type: web
+    name: cold-hollow
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start

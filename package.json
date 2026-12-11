@@ -1,0 +1,18 @@
+{
+  "name": "cold-hollow",
+  "version": "1.0.0",
+  "description": "Co-op multiplayer horror: stranded campers in a dark snowy forest, hunted by something that only moves when you aren't looking.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "three": "^0.187.0",
+    "ws": "^8.23.2"
+  }
+}
