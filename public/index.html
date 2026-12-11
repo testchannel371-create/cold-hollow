@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cold Hollow</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="importmap">{ "imports": { "three": "/vendor/three/three.module.js", "three/addons/": "/vendor/three-addons/" } }</script>
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <!-- in-game HUD -->
+  <div id="hud" class="hidden">
+    <canvas id="compass" width="560" height="64"></canvas>
+    <div id="objective"></div>
+    <div id="team"></div>
+    <div id="crosshair"></div>
+    <div id="prompt"></div>
+    <div id="notes"></div>
+    <div id="bars">
+      <div class="bar"><span>Light</span><div><i id="batteryBar"></i></div></div>
+      <div class="bar"><span>Breath</span><div><i id="staminaBar"></i></div></div>
+    </div>
+    <div id="spectate" class="hidden"></div>
+    <div id="chatLog"></div>
+    <input id="chatInput" class="hidden" maxlength="140" autocomplete="off" placeholder="Say something...">
+  </div>
+  <div id="intro" class="hidden"></div>
+  <div id="location" class="hidden"><div class="night"></div><div class="name"></div></div>
+  <div id="clickStart" class="hidden">Click to begin</div>
+  <div id="mapPanel" class="hidden"><canvas id="mapCanvas" width="720" height="720"></canvas></div>
+
+  <!-- title screen -->
+  <div id="titleScreen" class="screen">
+    <div class="brand">
+      <h1>COLD HOLLOW</h1>
+      <p class="tag">It only moves when you look away.</p>
+    </div>
+    <div class="panel">
+      <label class="field"><span>Your name</span><input id="nameInput" maxlength="16" autocomplete="off" placeholder="Camper"></label>
+      <button id="createBtn" class="primary">Create lobby</button>
+      <div class="divider"><span>or join friends</span></div>
+      <div class="row">
+        <input id="codeInput" class="code-input" maxlength="4" inputmode="numeric" autocomplete="off" placeholder="0000">
+        <button id="joinBtn">Join</button>
+      </div>
+      <div id="titleMsg" class="msg"></div>
+      <button id="titleSettingsBtn" class="ghost">Settings</button>
+    </div>
+    <div class="how">
+      <p>The car won't start. Overnight, something dragged its <b>keys</b>, <b>gas can</b>, <b>battery</b> and <b>spark plugs</b> into the woods.</p>
+      <p>Follow the trails to the landmarks, bring the parts back to the car, start the engine and get out. The cabin's fire keeps it away, but the wood won't last the night.</p>
+      <p>The thing in the trees <b>only moves when nobody is looking at it</b>. If even one of you has eyes on it, it can't move. Watch each other's backs.</p>
+    </div>
+  </div>
+
+  <!-- lobby screen -->
+  <div id="lobbyScreen" class="screen hidden">
+    <div class="brand small"><h1>COLD HOLLOW</h1></div>
+    <div class="panel">
+      <div class="code-label">Lobby code</div>
+      <div id="lobbyCode" class="code">----</div>
+      <div class="hint">Give this code to your friends so they can join.</div>
+      <ul id="lobbyList"></ul>
+      <div id="lobbyStatus"></div>
+      <div class="row">
+        <button id="readyBtn" class="primary">Ready</button>
+        <button id="leaveLobbyBtn" class="ghost">Leave</button>
+      </div>
+      <button id="lobbySettingsBtn" class="ghost">Settings</button>
+    </div>
+    <div class="how keys">
+      <span><b>WASD</b> move</span><span><b>Shift</b> run</span><span><b>Mouse</b> look</span>
+      <span><b>F</b> flashlight</span><span><b>E</b> pick up / use</span><span><b>M</b> map</span><span><b>T</b> chat</span>
+      <span><b>Esc</b> menu</span><span><b>Click</b> next camper (when dead)</span>
+    </div>
+  </div>
+
+  <!-- escape menu -->
+  <div id="pauseMenu" class="screen overlay hidden">
+    <div class="panel center">
+      <h1 class="menu-title">COLD HOLLOW</h1>
+      <button id="resumeBtn" class="primary">Resume</button>
+      <button id="pauseSettingsBtn">Settings</button>
+      <button id="leaveGameBtn" class="danger">Leave</button>
+      <p class="small">The night doesn't pause. It's still out there.</p>
+    </div>
+  </div>
+
+  <!-- settings -->
+  <div id="settingsPanel" class="screen overlay hidden">
+    <div class="panel center settings">
+      <h2>Settings</h2>
+      <label><span>Mouse sensitivity</span><input type="range" id="sens" min="0.3" max="3" step="0.1"></label>
+      <label><span>Brightness</span><input type="range" id="bright" min="0.5" max="2" step="0.05"></label>
+      <label><span>Volume</span><input type="range" id="vol" min="0" max="1" step="0.05"></label>
+      <label><span>Graphics</span>
+        <select id="quality">
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+        </select>
+      </label>
+      <label class="check"><span>Retro pixel look</span><input type="checkbox" id="retro"></label>
+      <button id="settingsBack" class="primary">Back</button>
+    </div>
+  </div>
+
+  <div id="countdown" class="hidden"></div>
+  <div id="endScreen" class="hidden"></div>
+  <div id="conn" class="hidden">Lost connection to the server. Refresh the page to rejoin.</div>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>
